@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform (customer, driver, or admin)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "phone": { "type": "string" },
+        "password_hash": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "driver", "admin"] },
+        "full_name": { "type": "string" },
+        "email": { "type": "string" },
+        "is_verified": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phone", "password_hash", "role", "full_name", "email"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "A driver with vehicle details and location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "license_number": { "type": "string" },
+        "vehicle_type": { "type": "string" },
+        "vehicle_plate": { "type": "string" },
+        "is_online": { "type": "boolean" },
+        "current_lat": { "type": "number" },
+        "current_lng": { "type": "number" },
+        "rating": { "type": "number" },
+        "earnings_balance": { "type": "number" }
+      },
+      "required": ["user_id", "license_number", "vehicle_type", "vehicle_plate"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "A logistics trip request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customer_id": { "type": "string" },
+        "driver_id": { "type": "string" },
+        "pickup_lat": { "type": "number" },
+        "pickup_lng": { "type": "number" },
+        "dropoff_lat": { "type": "number" },
+        "dropoff_lng": { "type": "number" },
+        "pickup_address": { "type": "string" },
+        "dropoff_address": { "type": "string" },
+        "cargo_type": { "type": "string" },
+        "cargo_weight": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "picked_up", "delivered", "completed", "cancelled"] },
+        "price": { "type": "number" },
+        "otp_code": { "type": "string" },
+        "otp_verified_at": { "type": "string", "format": "date-time" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customer_id", "pickup_lat", "pickup_lng", "dropoff_lat", "dropoff_lng", "pickup_address", "dropoff_address", "cargo_type", "cargo_weight", "price", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A review for a trip",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "trip_id": { "type": "string" },
+        "reviewer_id": { "type": "string" },
+        "reviewee_id": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trip_id", "reviewer_id", "reviewee_id", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Driver details"
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Trip requests"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Trip reviews"
+    }
+  }
+}

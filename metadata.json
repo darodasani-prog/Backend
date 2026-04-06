@@ -1,0 +1,5 @@
+{
+  "name": "back end",
+  "description": "A comprehensive truck logistics platform backend with real-time tracking, trip management, and driver/customer portals.",
+  "requestFramePermissions": ["geolocation"]
+}
